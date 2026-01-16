@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    max-height: 100vh;
+}
+
+.swipe-view,
+.summary-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.swipe-view.hidden,
+.summary-view.hidden {
+    display: none;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    padding: 20px 10px;
+    flex-shrink: 0;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.card-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 400px;
+    max-height: 500px;
+}
+
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    cursor: grab;
+    background: white;
+    touch-action: none;
+    transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card.exit-right {
+    animation: exitRight 0.5s ease-out forwards;
+}
+
+.card.exit-left {
+    animation: exitLeft 0.5s ease-out forwards;
+}
+
+@keyframes exitRight {
+    to {
+        transform: translateX(150%) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+@keyframes exitLeft {
+    to {
+        transform: translateX(-150%) rotate(-20deg);
+        opacity: 0;
+    }
+}
+
+.hint-text {
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    padding: 15px;
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+/* Summary View */
+.summary-view {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+}
+
+.summary-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.summary-header h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.summary-header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.liked-cats-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 5px;
+}
+
+.liked-cat-item {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    aspect-ratio: 1;
+}
+
+.liked-cat-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.restart-btn {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+.restart-btn:active {
+    transform: scale(0.98);
+}
+
+.restart-btn:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    .liked-cats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Loading state */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: white;
+    font-size: 18px;
+}
